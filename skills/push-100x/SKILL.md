@@ -1,9 +1,9 @@
 ---
-name: push-10x
-description: High-ambition, empirically verified engineering overhaul skill. Use when the user asks for "狠活改造", "十倍优化", "文档瘦身", "规则瘦身", "清理 AGENTS.md", "push-10x", "make it 100x faster", "delete half the codebase", "turn bugs into property tests", "find implicit invariants", or wants aggressive performance optimization, code/doc pruning, test hardening, or invariant auditing backed by real measurements.
+name: push-100x
+description: High-ambition, empirically verified engineering overhaul skill. Use when the user asks for "狠活改造", "百倍优化", "十倍优化", "文档瘦身", "规则瘦身", "清理 AGENTS.md", "push-100x", "make it 100x faster", "delete half the codebase", "turn bugs into property tests", "find implicit invariants", or wants aggressive performance optimization, code/doc pruning, test hardening, or invariant auditing backed by real measurements.
 ---
 
-# 狠活改造 (push-10x)
+# 狠活改造 (push-100x)
 
 Adapted from `@poteto` (Lauren)'s "delusional prompting", "be empirical", and unstructured-text pruning methodology (`@poteto` posts 2126754224843473374, 2127183911050690606, and 2128595523787431957).
 

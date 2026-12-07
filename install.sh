@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_DIR="${HOME}/.agents/skills"
-SKILLS=("ask-clear" "push-10x")
+SKILLS=("ask-clear" "push-100x")
 
 DRY_RUN=false
 if [[ "${1:-}" == "--dry-run" ]]; then
@@ -31,4 +31,4 @@ done
 echo ""
 echo "Done! Next step (optional):"
 echo "  Copy the 2-line snippet in rules/global-agents-snippet.md into your global AGENTS.md."
-echo "  Trigger names: ask-clear (说清需求), push-10x (狠活改造)."
+echo "  Trigger names: ask-clear (说清需求), push-100x (狠活改造)."

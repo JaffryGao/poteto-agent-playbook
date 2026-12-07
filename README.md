@@ -13,7 +13,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **全局规则** | **Global Rule** | **全局 2 句紧箍咒** | 杜绝“瞎猜糊弄”和“同一个坑反复踩” | 放进全局 `AGENTS.md`，每次对话自动生效 |
 | **Skill 1** | **`ask-clear`** | **说清需求** | 词穷补专业词 + 做深不做大 + 复述对齐后再开干 | “先用 `ask-clear` / 说清需求帮我理清……” |
-| **Skill 2** | **`push-10x`** | **狠活改造** | 五大模式：<br>① `100x` 极限提速<br>② `cut-half` 砍半瘦身<br>③ `bug-to-prop` 历史 Bug 转属性测试<br>④ `invariants` 隐式不变量扫雷<br>⑤ `trim-docs` 文档与规则瘦身 | “用 `push-10x` / 狠活改造，对这个模块做【提速 / 瘦身 / 补测试 / 扫雷 / 文档瘦身】” |
+| **Skill 2** | **`push-100x`** | **狠活改造** | 五大模式：<br>① `100x` 极限提速<br>② `cut-half` 砍半瘦身<br>③ `bug-to-prop` 历史 Bug 转属性测试<br>④ `invariants` 隐式不变量扫雷<br>⑤ `trim-docs` 文档与规则瘦身 | “用 `push-100x` / 狠活改造，对这个模块做【提速 / 瘦身 / 补测试 / 扫雷 / 文档瘦身】” |
 
 ---
 
@@ -26,7 +26,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-脚本会把 `skills/` 下的 **2 个 Skill**（`ask-clear`、`push-10x`）复制到 `~/.agents/skills/`（标准 User-scope 单一源目录），不会动你原有的其他配置。然后再把 `rules/global-agents-snippet.md` 里的两行规则贴进你的全局 `AGENTS.md`（或 `CLAUDE.md`）即可。
+脚本会把 `skills/` 下的 **2 个 Skill**（`ask-clear`、`push-100x`）复制到 `~/.agents/skills/`（标准 User-scope 单一源目录），不会动你原有的其他配置。然后再把 `rules/global-agents-snippet.md` 里的两行规则贴进你的全局 `AGENTS.md`（或 `CLAUDE.md`）即可。
 
 ---
 
@@ -55,8 +55,8 @@ chmod +x install.sh
 ## 相比原版的 2 道安全改良
 
 结合社区实测踩坑反馈，本仓库在落地 `@poteto` 原版 Prompt 时内置了两道安全锁：
-1. **先盘点后删除（Dry-run Checkpoint）**：`push-10x` 的 `cut-half` 与 `trim-docs` 模式默认先输出只读盘点清单，经人类确认后再执行删除，避免误伤配置文件或术语表。
-2. **防空洞测试检验（Anti-vacuous Check）**：`push-10x` 的 `bug-to-prop` 模式要求对新生成的属性测试做反向验证，防止写出“就算 bug 复发也会通过”的无效测试。
+1. **先盘点后删除（Dry-run Checkpoint）**：`push-100x` 的 `cut-half` 与 `trim-docs` 模式默认先输出只读盘点清单，经人类确认后再执行删除，避免误伤配置文件或术语表。
+2. **防空洞测试检验（Anti-vacuous Check）**：`push-100x` 的 `bug-to-prop` 模式要求对新生成的属性测试做反向验证，防止写出“就算 bug 复发也会通过”的无效测试。
 
 ---
 
