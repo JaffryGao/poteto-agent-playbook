@@ -37,6 +37,10 @@
 - 护栏优于说教：能用强类型、Linter 规则、断言或 CI 测试机械防住的问题，直接落地到代码与检查工具中，不用自然语言散文反复提醒。
 ```
 
+<p align="center">
+  <img src="assets/post2-empirical.png" width="560" alt="@poteto: be empirical / prove empirically" />
+</p>
+
 ---
 
 ## 2. Skill 1：`ask-clear`（说清需求）— 可独立安装
@@ -47,6 +51,10 @@
 请帮我安装独立 Skill `ask-clear`：到 https://github.com/JaffryGao/poteto-agent-playbook 的 `skills/ask-clear/` 拉取 `SKILL.md` 和 `agents/openai.yaml`，保存到我本地的 `~/.agents/skills/ask-clear/`（或你当前运行环境对应的 user-scope skills 目录），并检查格式无误。
 ```
 
+<p align="center">
+  <img src="assets/post4-reframe.png" width="560" alt="@poteto: you can only prompt what you can imagine (/reframe + /sharpen)" />
+</p>
+
 ---
 
 ## 3. Skill 2：`push-100x`（狠活改造）— 可独立安装
@@ -56,6 +64,14 @@
 ```text
 请帮我安装独立 Skill `push-100x`：到 https://github.com/JaffryGao/poteto-agent-playbook 的 `skills/push-100x/` 拉取 `SKILL.md` 和 `agents/openai.yaml`，保存到我本地的 `~/.agents/skills/push-100x/`（或你当前运行环境对应的 user-scope skills 目录），并检查格式无误。
 ```
+
+<p align="center">
+  <img src="assets/post1-delusional.png" width="560" alt="@poteto: your prompts should feel a little delusional" />
+</p>
+
+<p align="center">
+  <img src="assets/post3-ablation.png" width="560" alt="@poteto: audit unstructured agent-facing text & blinded ablation eval" />
+</p>
 
 ---
 
