@@ -1,4 +1,6 @@
-# Poteto Agent Playbook（土豆姐 AI 编程极简套件）
+# Poteto Agent Playbook
+
+**简体中文** | [English](#english)
 
 把 **Lauren（[`@poteto`](https://x.com/poteto)，江湖人称“土豆姐”）** 的 Agent 工程化方法论落地为最简单、最容易记住的一套配置：**全局 2 句原则 + 2 个按需 Skill**。
 
@@ -14,7 +16,7 @@
 * **只想治好 AI 瞎猜和反复踩坑** → 只复制下面的**全局 2 句话**贴进 `AGENTS.md` / `CLAUDE.md` 就够了。
 * **经常有想法但不知道怎么跟 AI 讲清楚** → 只装 **`ask-clear`（说清需求）**。
 * **想让 AI 认真提速、砍半代码、补测试或清理冗余文档** → 只装 **`push-100x`（狠活改造）**。
-* **三个都想要** → 跑文末的一键安装脚本，或把下面片段依次喂给你的 Agent。
+* **三个都想要** → 跑下面的一键安装脚本，或把对应指令依次喂给你的 Agent。
 
 ---
 
@@ -115,6 +117,120 @@ chmod +x install.sh
 结合社区实测踩坑反馈，本仓库在落地 `@poteto` 原版 Prompt 时内置了两道安全锁：
 1. **先盘点后删除（Dry-run Checkpoint）**：`push-100x` 的 `cut-half` 与 `trim-docs` 模式默认先输出只读盘点清单，经人类确认后再执行删除，避免误伤配置文件或术语表。
 2. **防空洞测试检验（Anti-vacuous Check）**：`push-100x` 的 `bug-to-prop` 模式要求对新生成的属性测试做反向验证，防止写出“就算 bug 复发也会通过”的无效测试。
+
+---
+
+---
+
+## English
+
+[简体中文](#poteto-agent-playbook) | **English**
+
+A minimal, memorable playbook turning **Lauren's ([`@poteto`](https://x.com/poteto))** AI coding workflow into **2 short global rules + 2 on-demand Skills**.
+
+> **Why keep global `AGENTS.md` tiny instead of pasting long prompts?**
+> As `@poteto` points out, long unstructured prose sitting in your global context is often a liability rather than an asset. Keep only 2 crisp guardrails always loaded, and invoke the 2 dedicated Skills only when you actually need them.
+
+---
+
+### ✅ Modular by Design — Use Only What You Need
+
+All three pieces are **completely independent**. You do **not** have to install everything at once:
+
+* **Just want to stop your agent from guessing or repeating mistakes?** → Copy only the **2 global lines** below into your `AGENTS.md` / `CLAUDE.md`.
+* **Know roughly what you want, but lack the exact words?** → Install only **`ask-clear`**.
+* **Want 100x speedups, dead-code removal, bug-to-property tests, invariant hunting, or rule pruning?** → Install only **`push-100x`**.
+* **Want the full pack?** → Run the one-line installer script at the bottom.
+
+---
+
+### Quick Reference
+
+| Component | Name | Purpose | How to Invoke |
+| :--- | :--- | :--- | :--- |
+| **Global Rule** | **2-Line Guardrails** | Force empirical proof; prefer types/lints/tests over prose | Paste into global `AGENTS.md` (always active) |
+| **Skill 1** | **`ask-clear`** | Teach domain vocabulary + deepen the task + restate goals before coding | `"Use ask-clear to clarify what I'm trying to build..."` |
+| **Skill 2** | **`push-100x`** | 5 modes:<br>① `100x` speedup<br>② `cut-half` dead-code pruning<br>③ `bug-to-prop` bug history → property tests<br>④ `invariants` implicit invariant hunting<br>⑤ `trim-docs` audit & prune bloated rules/docs | `"Run push-100x ([100x / cut-half / bug-to-prop / invariants / trim-docs]) on this module"` |
+
+---
+
+### 1. Global 2-Line Guardrails (Copy & Paste)
+
+Paste these two lines into your global `AGENTS.md` or `CLAUDE.md` — works standalone without any Skill:
+
+```markdown
+- Empirical first: back every debugging, speedup, refactor, or review claim with real command output, benchmarks, error logs, or fail-to-pass tests—never guess or claim "should work".
+- Guardrails over prose: turn any mechanically enforceable mistake into strong types, lint rules, assertions, or CI tests rather than adding more Markdown reminders.
+```
+
+<p align="center">
+  <img src="assets/post2-empirical.png" width="560" alt="@poteto: be empirical / prove empirically" />
+</p>
+
+---
+
+### 2. Skill 1: `ask-clear` — Standalone Install
+
+Paste this prompt to your AI coding agent to install `ask-clear` on its own:
+
+```text
+Please install the standalone skill `ask-clear`: fetch `SKILL.md` and `agents/openai.yaml` from `skills/ask-clear/` in https://github.com/JaffryGao/poteto-agent-playbook, save them into `~/.agents/skills/ask-clear/` (or the user-scope skills directory used by your runtime), and validate the format.
+```
+
+<p align="center">
+  <img src="assets/post4-reframe.png" width="560" alt="@poteto: you can only prompt what you can imagine (/reframe + /sharpen)" />
+</p>
+
+---
+
+### 3. Skill 2: `push-100x` — Standalone Install
+
+Paste this prompt to your AI coding agent to install `push-100x` on its own:
+
+```text
+Please install the standalone skill `push-100x`: fetch `SKILL.md` and `agents/openai.yaml` from `skills/push-100x/` in https://github.com/JaffryGao/poteto-agent-playbook, save them into `~/.agents/skills/push-100x/` (or the user-scope skills directory used by your runtime), and validate the format.
+```
+
+<p align="center">
+  <img src="assets/post1-delusional.png" width="560" alt="@poteto: your prompts should feel a little delusional" />
+</p>
+
+<p align="center">
+  <img src="assets/post3-ablation.png" width="560" alt="@poteto: audit unstructured agent-facing text & blinded ablation eval" />
+</p>
+
+---
+
+### Full Install Script (macOS / Linux)
+
+```bash
+git clone https://github.com/JaffryGao/poteto-agent-playbook.git
+cd poteto-agent-playbook
+chmod +x install.sh
+./install.sh
+```
+
+This copies both `ask-clear` and `push-100x` into `~/.agents/skills/` without touching your existing setup. Optionally paste the 2 global lines above into your `AGENTS.md` / `CLAUDE.md`.
+
+---
+
+### Attribution & Original Sources
+
+All core ideas, prompts, and workflows in this repository come from **Lauren ([`@poteto`](https://x.com/poteto))**:
+
+1. **Delusional Prompting (4 high-ambition prompts)**: https://x.com/poteto/status/2126754224843473374
+2. **Empirical Prompting (`be empirical` / `prove empirically`)**: https://x.com/poteto/status/2127183911050690606
+3. **Unstructured Text as Liability & Blinded Ablation Audit Prompt**: https://x.com/poteto/status/2128593148456898836 & https://x.com/poteto/status/2128595523787431957
+4. **Vocabulary Framing & Goal Alignment (`/reframe`, `/sharpen`, `/in-your-own-words`)**:
+   * https://x.com/poteto/status/2125029185379008573
+   * https://x.com/poteto/status/2119313621188849806
+   * https://x.com/poteto/status/2110047236369547621
+   * Open-source reference (`cursor/plugins/pstack`): https://github.com/cursor/plugins/tree/main/pstack
+
+### Safety Improvements Added Here
+
+1. **Read-only inventory before deletion**: `cut-half` and `trim-docs` modes in `push-100x` present a read-only report and wait for confirmation before deleting files.
+2. **Anti-vacuous test check**: `bug-to-prop` mode verifies new property tests actually fail when the target bug is simulated, avoiding false-positive passes.
 
 ---
 
