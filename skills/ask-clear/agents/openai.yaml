@@ -1,0 +1,4 @@
+interface:
+  display_name: "说清需求 (ask-clear)"
+  short_description: "词穷补术语、做深不做大、复述确认对齐意图（源自 @poteto）"
+  default_prompt: "先用 $ask-clear 帮我把需求说清、做深并复述确认，再动手改代码。"

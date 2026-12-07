@@ -1,0 +1,4 @@
+interface:
+  display_name: "狠活改造 (push-10x)"
+  short_description: "100x提速、砍半瘦身、历史Bug转测试、隐式扫雷与文档规则瘦身（源自 @poteto）"
+  default_prompt: "使用 $push-10x 对目标模块做高标准改造，先给盘点与基准，再用实证数据证明效果。"
