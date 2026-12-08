@@ -7,7 +7,13 @@ description: High-ambition, empirically verified engineering overhaul skill. Use
 
 Adapted from `@poteto` (Lauren)'s "delusional prompting", "be empirical", and unstructured-text pruning methodology (`@poteto` posts 2126754224843473374, 2127183911050690606, and 2128595523787431957).
 
-Push past safe incremental tweaks to find order-of-magnitude improvements, while enforcing **empirical verification** and **safety checkpoints**.
+Push past safe incremental tweaks to find order-of-magnitude improvements, while enforcing **first-principles questioning**, **empirical verification**, and **safety checkpoints**.
+
+## Phase 0: First-Principles Discovery (Default Before Edits)
+Unless the user explicitly says to execute immediately, **do not modify code yet**—deliver an exploration plan first:
+1. **Hard constraints**: Do not add hardware/infrastructure resources, and never sacrifice functionality, correctness, stability, or maintainability.
+2. **Question everything**: Re-examine the system from first principles. Challenge existing architecture, tech stack, abstractions, and even whether certain work or layers need to exist at all.
+3. **Evidence-backed proposal**: Ground findings in real code (`file:line`) and measured runtime/profiling data. Present a concrete plan with **evidence**, **estimated impact/ROI**, and **reproducible verification methods**, then wait for confirmation.
 
 ## Mode Selection
 
