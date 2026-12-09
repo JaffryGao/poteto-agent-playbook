@@ -1,6 +1,8 @@
 ---
 name: ask-clear
-description: Clarify vague or unfamiliar requests before coding. Combines vocabulary framing, task deepening, and goal restatement. Use when the user says "说清需求", "词穷", "理清需求", "不知道怎么描述", "ask-clear", "reframe", "sharpen", or starts a complex/ambiguous task where aligning intent prevents rework.
+description: Clarify vague or unfamiliar requests before coding. Combines vocabulary framing, task deepening, and goal restatement. Use when the user says "说清需求", "词穷", "理清需求", "不知道怎么描述", "ask-clear", "reframe", "sharpen", needs precise UI/UX interaction or motion terminology, or starts a complex/ambiguous task where aligning intent prevents rework.
+metadata:
+  version: "1.1.0"
 ---
 
 # 说清需求 (ask-clear)
@@ -22,6 +24,7 @@ When the user feels stuck or lacks domain terms:
   - Which part of the user's description it names
   - One concrete system/pattern reference and what it lets the user ask an agent to do
 - Optionally borrow **1–2 neighboring fields** that solved the same shape under another name, noting where the analogy holds and breaks.
+- **UI/UX domain lookup (on-demand)**: Only when the request involves UI/UX, interaction feel, motion, state continuity, visual craft, accessibility, or AI interaction, consult `references/ui-ux-vocabulary.md` for precise bilingual terms—still output only the 6–10 highest-leverage terms for the current task, never dump the list.
 - Call out critical concerns the user didn't mention (failure modes, edge cases, operational trade-offs).
 
 ### 3. Make the task deeper, not bigger (Sharpen)
@@ -41,3 +44,4 @@ Then settle any technical choice that a quick read-only check or tiny experiment
 - Do not pad output with generic advice or textbook lectures.
 - Do not invent citations or unverified claims; ground every technical claim in inspected files or verified concepts.
 - Do not expand scope ("bigger") when the goal is clarity and depth ("deeper").
+- Do not load or force `references/ui-ux-vocabulary.md` onto non-UI/UX requests, and never dump the full reference vocabulary list to the user.

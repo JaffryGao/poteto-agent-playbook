@@ -1,4 +1,4 @@
-# Poteto Agent Playbook
+# Poteto Agent Playbook (`v1.1.0`)
 
 **简体中文** | [English](#english)
 
@@ -6,6 +6,8 @@
 
 > **为什么不往全局 `AGENTS.md` 里塞长篇大论？**
 > 按照 `@poteto` 自己的观点：长篇非结构化文档放在全局上下文里往往是负债而不是资产。日常只留 2 句极短原则兜底，大活儿按需调用对应 Skill，既省 Token 又稳准狠。
+>
+> **v1.1.0 更新**：`ask-clear` 新增按需加载的 **130 个中英 UI/UX 专业术语参考库**（[`skills/ask-clear/references/ui-ux-vocabulary.md`](skills/ask-clear/references/ui-ux-vocabulary.md)），仅在 UI/交互类需求时查阅，不污染后端或通用任务上下文。
 
 ---
 
@@ -25,7 +27,7 @@
 | 类型 | 英文名 | 中文别名 | 解决什么问题 | 怎么用（直接这么喊） |
 | :--- | :--- | :--- | :--- | :--- |
 | **全局规则** | **Global Rule** | **全局 2 句紧箍咒** | 杜绝“瞎猜糊弄”和“同一个坑反复踩” | 放进全局 `AGENTS.md`，每次对话自动生效 |
-| **Skill 1** | **`ask-clear`** | **说清需求** | 词穷补专业词 + 做深不做大 + 复述对齐后再开干 | “先用 `ask-clear` / 说清需求帮我理清……” |
+| **Skill 1** | **`ask-clear`** | **说清需求** | 词穷补专业词（含按需 UI/UX 130 词中英参考库） + 做深不做大 + 复述对齐后再开干 | “先用 `ask-clear` / 说清需求帮我理清……” |
 | **Skill 2** | **`push-100x`** | **狠活改造** | 五大模式：<br>① `100x` 极限提速<br>② `cut-half` 砍半瘦身<br>③ `bug-to-prop` 历史 Bug 转属性测试<br>④ `invariants` 隐式不变量扫雷<br>⑤ `trim-docs` 文档与规则瘦身 | “用 `push-100x` / 狠活改造，对这个模块做【提速 / 瘦身 / 补测试 / 扫雷 / 文档瘦身】” |
 
 ---
@@ -50,7 +52,7 @@
 复制下面这句话发给你的 Agent，自动完成安装：
 
 ```text
-请帮我安装独立 Skill `ask-clear`：到 https://github.com/JaffryGao/poteto-agent-playbook 的 `skills/ask-clear/` 拉取 `SKILL.md` 和 `agents/openai.yaml`，保存到我本地的 `~/.agents/skills/ask-clear/`（或你当前运行环境对应的 user-scope skills 目录），并检查格式无误。
+请帮我安装独立 Skill `ask-clear`（v1.1.0）：到 https://github.com/JaffryGao/poteto-agent-playbook 的 `skills/ask-clear/` 拉取全部文件（包括 `SKILL.md`、`agents/openai.yaml` 和 `references/ui-ux-vocabulary.md`），按原目录结构保存到我本地的 `~/.agents/skills/ask-clear/`（或你当前运行环境对应的 user-scope skills 目录），并检查格式无误。
 ```
 
 <p align="center">
@@ -109,6 +111,8 @@ chmod +x install.sh
    * 推文：https://x.com/poteto/status/2119313621188849806
    * 推文：https://x.com/poteto/status/2110047236369547621
    * 开源 Skill 原型（`cursor/plugins/pstack`）：https://github.com/cursor/plugins/tree/main/pstack
+5. **UI/UX 130 术语参考词库（`ask-clear` v1.1.0）**
+   * 整理自 [`@VaneAILab`](https://x.com/VaneAILab) 分享的“130 个决定产品高级感的 UI/UX 专业术语”清单，并补充标准英文原词对照，以按需加载方式收录于 [`skills/ask-clear/references/ui-ux-vocabulary.md`](skills/ask-clear/references/ui-ux-vocabulary.md)。
 
 ---
 
@@ -124,12 +128,14 @@ chmod +x install.sh
 
 ## English
 
-[简体中文](#poteto-agent-playbook) | **English**
+[简体中文](#poteto-agent-playbook-v110) | **English**
 
-A minimal, memorable playbook turning **Lauren's ([`@poteto`](https://x.com/poteto))** AI coding workflow into **2 short global rules + 2 on-demand Skills**.
+A minimal, memorable playbook turning **Lauren's ([`@poteto`](https://x.com/poteto))** AI coding workflow into **2 short global rules + 2 on-demand Skills** (`v1.1.0`).
 
 > **Why keep global `AGENTS.md` tiny instead of pasting long prompts?**
 > As `@poteto` points out, long unstructured prose sitting in your global context is often a liability rather than an asset. Keep only 2 crisp guardrails always loaded, and invoke the 2 dedicated Skills only when you actually need them.
+>
+> **What's new in v1.1.0**: `ask-clear` now includes an on-demand **130-term bilingual UI/UX vocabulary reference** ([`skills/ask-clear/references/ui-ux-vocabulary.md`](skills/ask-clear/references/ui-ux-vocabulary.md)), loaded only for UI/interaction requests so backend or general tasks keep zero extra noise.
 
 ---
 
@@ -149,7 +155,7 @@ All three pieces are **completely independent**. You do **not** have to install 
 | Component | Name | Purpose | How to Invoke |
 | :--- | :--- | :--- | :--- |
 | **Global Rule** | **2-Line Guardrails** | Force empirical proof; prefer types/lints/tests over prose | Paste into global `AGENTS.md` (always active) |
-| **Skill 1** | **`ask-clear`** | Teach domain vocabulary + deepen the task + restate goals before coding | `"Use ask-clear to clarify what I'm trying to build..."` |
+| **Skill 1** | **`ask-clear`** | Teach domain vocabulary (incl. on-demand 130-term UI/UX reference) + deepen the task + restate goals before coding | `"Use ask-clear to clarify what I'm trying to build..."` |
 | **Skill 2** | **`push-100x`** | 5 modes:<br>① `100x` speedup<br>② `cut-half` dead-code pruning<br>③ `bug-to-prop` bug history → property tests<br>④ `invariants` implicit invariant hunting<br>⑤ `trim-docs` audit & prune bloated rules/docs | `"Run push-100x ([100x / cut-half / bug-to-prop / invariants / trim-docs]) on this module"` |
 
 ---
@@ -174,7 +180,7 @@ Paste these two lines into your global `AGENTS.md` or `CLAUDE.md` — works stan
 Paste this prompt to your AI coding agent to install `ask-clear` on its own:
 
 ```text
-Please install the standalone skill `ask-clear`: fetch `SKILL.md` and `agents/openai.yaml` from `skills/ask-clear/` in https://github.com/JaffryGao/poteto-agent-playbook, save them into `~/.agents/skills/ask-clear/` (or the user-scope skills directory used by your runtime), and validate the format.
+Please install the standalone skill `ask-clear` (v1.1.0): fetch all files under `skills/ask-clear/` in https://github.com/JaffryGao/poteto-agent-playbook (including `SKILL.md`, `agents/openai.yaml`, and `references/ui-ux-vocabulary.md`), save them with the same directory structure into `~/.agents/skills/ask-clear/` (or the user-scope skills directory used by your runtime), and validate the format.
 ```
 
 <p align="center">
@@ -226,6 +232,8 @@ All core ideas, prompts, and workflows in this repository come from **Lauren ([`
    * https://x.com/poteto/status/2119313621188849806
    * https://x.com/poteto/status/2110047236369547621
    * Open-source reference (`cursor/plugins/pstack`): https://github.com/cursor/plugins/tree/main/pstack
+5. **130-Term UI/UX Vocabulary Reference (`ask-clear` v1.1.0)**:
+   * Curated from [`@VaneAILab`](https://x.com/VaneAILab)'s list of 130 UI/UX terms that define product polish, enriched with standard English equivalents and stored on-demand in [`skills/ask-clear/references/ui-ux-vocabulary.md`](skills/ask-clear/references/ui-ux-vocabulary.md).
 
 ### Safety Improvements Added Here
 
